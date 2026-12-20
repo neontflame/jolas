@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="PlayerInfo" format=3 uid="uid://d35xte2l18gdw"]
+
+[ext_resource type="Script" uid="uid://bd2a0pr4uyfxs" path="res://Playerstuffs/InfoResources/PlayerInfoAbility.gd" id="1_mfk8r"]
+[ext_resource type="Script" uid="uid://cy4kxdfp6a4rn" path="res://Playerstuffs/InfoResources/PlayerInfo.gd" id="2_2git4"]
+
+[sub_resource type="Resource" id="Resource_nnghl"]
+script = ExtResource("1_mfk8r")
+name = "Habilidade passiva"
+instructions = "voce pode pular nos cara"
+
+[sub_resource type="Resource" id="Resource_3c3uj"]
+script = ExtResource("1_mfk8r")
+name = "Martelo"
+color = Color(0, 1, 1, 1)
+instructions = "something something"
+
+[sub_resource type="Resource" id="Resource_p7f2n"]
+script = ExtResource("1_mfk8r")
+name = "Spindash"
+color = Color(0, 1, 1, 1)
+instructions = "uhhhhhhhhhhhhh"
+
+[resource]
+script = ExtResource("2_2git4")
+name = "Dex Dousky"
+desc = "todo fazer uma descriçao boa"
+ability = [SubResource("Resource_nnghl"), SubResource("Resource_3c3uj"), SubResource("Resource_p7f2n")]
+metadata/_custom_type_script = "uid://cy4kxdfp6a4rn"

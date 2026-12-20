@@ -38,6 +38,7 @@
 [ext_resource type="Texture2D" uid="uid://rco1344oun6w" path="res://Playerstuffs/Characters/Dex/Sprites/dexSprites0009.png" id="36_4aks7"]
 [ext_resource type="Texture2D" uid="uid://c2el7pv8yp0ia" path="res://Playerstuffs/Characters/Dex/Sprites/dexSprites0010.png" id="37_17r80"]
 [ext_resource type="Texture2D" uid="uid://dbw4cy5ibp5tt" path="res://Playerstuffs/Characters/Dex/Sprites/dexSprites0011.png" id="38_mf3wq"]
+[ext_resource type="Script" uid="uid://b3b2v6evfabex" path="res://Playerstuffs/Characters/Dex/Scripts/dexSprite.gd" id="39_fuy8h"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_2lo50"]
 animations = [{
@@ -73,7 +74,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("8_a11e8")
 }, {
-"duration": 1.0,
+"duration": 3.0,
 "texture": ExtResource("9_5af54")
 }, {
 "duration": 1.0,
@@ -82,7 +83,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("11_qmvei")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"default",
 "speed": 12.0
 }, {
@@ -218,11 +219,22 @@ animations = [{
 }]
 
 [node name="Player" unique_id=1161425286 instance=ExtResource("1_ejolt")]
+FLOOR_ACCELERATION = 15.0
+AIR_ACCELERATION = 12.5
+FLOOR_BRAKE = 60.0
+SOFT_MAX_SPEED = 800.0
+GRAVITY = 30.0
+JUMP_VELOCITY = -1068.687
 
 [node name="CollisionShape2D" parent="." index="2" unique_id=912736551]
 scale = Vector2(0.555, 0.83)
 
 [node name="AnimatedSprite2D" parent="." index="3" unique_id=1389142644]
 sprite_frames = SubResource("SpriteFrames_2lo50")
-animation = &"jump"
+animation = &"default"
+frame = 4
+frame_progress = 1.0
 offset = Vector2(0, -5)
+script = ExtResource("39_fuy8h")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="AnimatedSprite2D" method="_on_animation_finished"]
